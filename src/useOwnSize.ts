@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type ComponentRef, type RefObject, useCallback, useEffect, useRef, useState } from 'react'
 import { type LayoutChangeEvent, Platform, type View } from 'react-native'
 
 /** A view's own laid-out size. */
@@ -20,8 +20,8 @@ export type OwnSize = { height: number; width: number }
  * on purpose, this brought them back where 0.1.2 never did. A hidden preview pane that draws no frames delays onLayout and this alike, until
  * its first frame.
  */
-export function useOwnSize() {
-  const ref = useRef<View>(null)
+export function useOwnSize(): { onLayout: (e: LayoutChangeEvent) => void; ref: RefObject<ComponentRef<typeof View> | null>; size: OwnSize | null } {
+  const ref = useRef<ComponentRef<typeof View>>(null)
   const [size, setSize] = useState<OwnSize | null>(null)
 
   const onLayout = useCallback((e: LayoutChangeEvent) => {
