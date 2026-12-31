@@ -1,10 +1,10 @@
+import { useSettledLayout } from '@rific/core'
 import { type ReactNode, type Ref, useImperativeHandle } from 'react'
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native'
 import { GestureDetector } from 'react-native-gesture-handler'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 
 import { useSwallowClick } from './swallowClick'
-import { useOwnSize } from './useOwnSize'
 import { usePinchZoomState } from './usePinchZoom'
 
 /** What a `ref` to a PinchZoomView can do. */
@@ -39,9 +39,9 @@ export type PinchZoomViewProps = {
  * screen reader, so anything only visible zoomed in needs another way to it.
  */
 export function PinchZoomView({ children, contentHeight, contentWidth, maxScale, minScale, ref, style, testID }: PinchZoomViewProps) {
-  // The stationary viewport's own size: what the bounds are measured against. Nothing zooms until it has one (on the web, measured directly if
-  // react-native-web loses the first layout: see useOwnSize).
-  const { onLayout: handleLayout, ref: viewportRef, size } = useOwnSize()
+  // The stationary viewport's own size: what the bounds are measured against. Nothing zooms until it has one. No resize event: that's for a Skia
+  // canvas waiting on its size, and this holds none.
+  const { onLayout: handleLayout, ref: viewportRef, size } = useSettledLayout({ resizeEvent: false })
   const { swallowClick, zoom } = usePinchZoomState({ contentHeight, contentWidth, height: size?.height ?? 0, maxScale, minScale, width: size?.width ?? 0 })
   const { gesture, reset, scale, translateX, translateY } = zoom
 

@@ -1,4 +1,4 @@
-import { callWorkletCallback, useWorkletCallback } from '@rific/core'
+import { callWorkletCallback, useSettledLayout, useWorkletCallback } from '@rific/core'
 import { type ReactNode, type Ref, useCallback, useImperativeHandle, useMemo } from 'react'
 import { type StyleProp, useWindowDimensions, View, type ViewStyle } from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
@@ -7,7 +7,6 @@ import { scheduleOnRN } from 'react-native-worklets'
 
 import { useSwallowClick } from './swallowClick'
 import { releaseVelocity, sampleVelocity, SWIPE_DISMISS_FRACTION, SWIPE_EDGE_DISMISS_FRACTION, swipeEdgeDrag, swipeExitTarget, swipeIsVertical, swipeShouldDismiss } from './swipe'
-import { useOwnSize } from './useOwnSize'
 
 /** How far a sideways-only swipe has to move sideways before it takes the touch, and how far up or down before it gives the touch up to a
  * scroll view around it instead. */
@@ -172,9 +171,9 @@ function buildSwipeGesture(swipe: SwipeState, enabled: boolean, width: number, h
 export function SwipeToDismiss({ children, edge, onDismiss, ref, style, testID }: SwipeToDismissProps) {
   const swipe = useSwipeState()
   const { dismissed, gone, swallowClick, translateX, translateY } = swipe
-  // The stationary wrapper's own size: the reference for the dismiss distances and the exit target. The swipe waits for it (on the web, measured
-  // directly if react-native-web loses the first layout: see useOwnSize).
-  const { onLayout: handleLayout, ref: wrapperRef, size } = useOwnSize()
+  // The stationary wrapper's own size: the reference for the dismiss distances and the exit target. The swipe waits for it. No
+  // resize event: that's for a Skia canvas waiting on its size, and this holds none.
+  const { onLayout: handleLayout, ref: wrapperRef, size } = useSettledLayout({ resizeEvent: false })
   const width = size?.width ?? 0
   const height = size?.height ?? 0
   const edgeSign = edge === 'top' ? -1 : edge === 'bottom' ? 1 : 0

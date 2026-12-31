@@ -153,7 +153,7 @@ A pinch can't be reached by a screen reader, so anything only visible zoomed in 
 npm install @rific/gestures @rific/core react-native-gesture-handler react-native-reanimated react-native-worklets
 ```
 
-Requires `react-native-reanimated` 4 or newer (with `react-native-worklets`) and `react-native-gesture-handler` 2 or 3, with `GestureHandlerRootView` at your app root. `@rific/core` (0.5.0+) lets SwipeToDismiss's gesture call back into the component without pinning it in memory.
+Requires `react-native-reanimated` 4 or newer (with `react-native-worklets`) and `react-native-gesture-handler` 2 or 3, with `GestureHandlerRootView` at your app root. `@rific/core` (0.6.0+) sizes both components, on the web too, and lets SwipeToDismiss's gesture call back into the component without pinning it in memory.
 
 ## License
 
